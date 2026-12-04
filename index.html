@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fix Now | Home Services</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">F</span> FIX <b>NOW</b></a>
+    <nav>
+      <a href="#home">Home</a><a href="#services">Services</a>
+      <a href="#book">Book a Service</a><a href="#my-bookings">My Bookings</a>
+      <a href="#provider">Provider</a>
+    </nav>
+    <a class="nav-cta" href="#book">Book now</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">HOME REPAIR, MADE SIMPLE</p>
+        <h1>Home problems?<br><span>Fixed. Fast.</span></h1>
+        <p class="hero-copy">Find trusted professionals for your home repairs. Book a service in a few simple steps.</p>
+        <div class="hero-actions"><a class="button primary" href="#book">Book a service</a><a class="button secondary" href="#services">Explore services</a></div>
+        <div class="trust-row"><span>✓ Easy booking</span><span>✓ Skilled providers</span><span>✓ Clear updates</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="art-circle"></div>
+        <div class="tool-card tool-one">🔧 <span>Repairs</span></div>
+        <div class="tool-card tool-two">⚡ <span>Electrical</span></div>
+        <div class="house-card"><div class="house-roof"></div><div class="house-body"><div class="window"></div><div class="door"></div></div></div>
+        <div class="hero-note"><strong>One place.</strong><br>All your home services.</div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-heading"><div><p class="eyebrow">WHAT WE CAN FIX</p><h2>Our services</h2></div><p>Choose the service you need and let us take care of the rest.</p></div>
+      <div class="service-grid">
+        <article class="service-card"><div class="service-icon">🚰</div><h3>Plumbing</h3><p>Leaks, blocked drains, taps and pipe repairs.</p><button class="text-button" data-service="Plumbing">Book plumbing →</button></article>
+        <article class="service-card"><div class="service-icon">⚡</div><h3>Electrical</h3><p>Lighting, wiring, switches and electrical faults.</p><button class="text-button" data-service="Electrical">Book electrical →</button></article>
+        <article class="service-card"><div class="service-icon">❄️</div><h3>Air Conditioning</h3><p>AC installation, cleaning and maintenance.</p><button class="text-button" data-service="Air Conditioning">Book AC service →</button></article>
+        <article class="service-card"><div class="service-icon">🧺</div><h3>Appliance Repair</h3><p>Help with washing machines, fridges and more.</p><button class="text-button" data-service="Appliance Repair">Repair an appliance →</button></article>
+      </div>
+    </section>
+
+    <section class="booking-section" id="book">
+      <div class="booking-intro"><p class="eyebrow">GET IT SORTED</p><h2>Book your service</h2><p>Tell us a little about the problem. We'll save your request so you can track it here.</p><div class="mini-step"><span>1</span> Choose a service</div><div class="mini-step"><span>2</span> Add your details</div><div class="mini-step"><span>3</span> Submit your request</div></div>
+      <form id="bookingForm" class="booking-form">
+        <div class="form-title"><h3>New booking</h3><span class="required-note">* Required fields</span></div>
+        <label>Full name *<input name="customer" required placeholder="Enter your full name"></label>
+        <div class="form-row">
+          <label>Phone number *<input name="phone" type="tel" required placeholder="01XXXXXXXXX"></label>
+          <label>Service *<select name="service" id="serviceSelect" required><option value="">Choose service</option><option>Plumbing</option><option>Electrical</option><option>Air Conditioning</option><option>Appliance Repair</option></select></label>
+        </div>
+        <div class="form-row">
+          <label>Preferred date *<input name="date" type="date" id="dateInput" required></label>
+          <label>Preferred time *<select name="time" required><option value="">Choose time</option><option>09:00 AM - 12:00 PM</option><option>12:00 PM - 03:00 PM</option><option>03:00 PM - 06:00 PM</option><option>06:00 PM - 09:00 PM</option></select></label>
+        </div>
+        <label>Describe the problem<textarea name="description" rows="4" placeholder="Tell us what needs to be fixed..."></textarea></label>
+        <button class="button primary full" type="submit">Submit booking request</button>
+        <p class="form-message" id="formMessage" role="status"></p>
+      </form>
+    </section>
+
+    <section class="section" id="my-bookings">
+      <div class="section-heading"><div><p class="eyebrow">YOUR REQUESTS</p><h2>My bookings</h2></div><p>Your bookings are stored in this browser for this demo.</p></div>
+      <div id="bookingList" class="booking-list"><div class="empty-state">You don't have any bookings yet. Your requests will appear here.</div></div>
+    </section>
+
+    <section class="provider-section" id="provider">
+      <div class="section-heading"><div><p class="eyebrow">SERVICE MANAGEMENT</p><h2>Provider dashboard</h2></div><p>Demo view for the service provider.</p></div>
+      <div class="dashboard-stats" id="dashboardStats"></div>
+      <div id="providerList" class="booking-list"><div class="empty-state">No booking requests yet.</div></div>
+      <p class="demo-warning">Demo only: booking data is stored locally in your browser. A real multi-user system needs a backend and database.</p>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">F</span> FIX <b>NOW</b></a><p>Making home maintenance easier, one booking at a time.</p><span>© 2026 Fix Now</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
