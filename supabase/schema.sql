@@ -96,7 +96,7 @@ revoke update on public.profiles from authenticated;
 grant update (full_name, phone, updated_at) on public.profiles to authenticated;
 grant select on public.profiles to authenticated;
 grant select on public.services to anon, authenticated;
-grant select, insert, update on public.bookings to authenticated;
+revoke update on public.bookings from authenticated;\ngrant select, insert on public.bookings to authenticated;
 
 insert into public.services (name, description, icon) values
 ('Plumbing','Leaks, blocked drains, taps and pipe repairs.','droplet'),
