@@ -60,7 +60,7 @@ SUPABASE_URL=https://YOUR_PROJECT.supabase.co
 SUPABASE_SERVICE_ROLE_KEY=YOUR_SUPABASE_SERVICE_ROLE_KEY
 ```
 
-Run `npm run dev` and open the local URL printed by Vite (normally http://localhost:5173).
+Run `npx vercel dev` to run the Vite frontend together with the `/api` serverless functions locally. The Vercel CLI may ask you to log in and link the project. `npm run dev` starts only the Vite frontend and does not run the backend API.
 
 ## 4. Deploy to Vercel
 1. Import `gasser111/Fix_Now` at https://vercel.com/new.
