@@ -46,7 +46,7 @@ export default async function handler(req, res) {
     if (req.method === "GET" && path === "/bookings") {
       let query = db.from("bookings").select("*,services(name,icon),customer:profiles!bookings_customer_id_fkey(full_name,phone),provider:profiles!bookings_provider_id_fkey(full_name)").order("created_at", { ascending: false });
       if (role === "customer") query = query.eq("customer_id", user.id);
-      if (role === "provider") query = query.eq("provider_id", user.id);
+      if (role === "provider") query = query.or(`provider_id.eq.${user.id},and(provider_id.is.null,status.eq.pending)`);
       const { data, error } = await query;
       if (error) throw error;
       return send(res, 200, { bookings: data || [] });
@@ -82,7 +82,7 @@ export default async function handler(req, res) {
       } else if (role !== "admin") {
         return send(res, 403, { error: "Not allowed." });
       }
-      const { data, error } = await db.from("bookings").update({ status: nextStatus, updated_at: new Date().toISOString() }).eq("id", id).select().single();
+      const changes = { status: nextStatus, updated_at: new Date().toISOString() };\n      if (role === "provider" && nextStatus === "accepted" && booking.provider_id === null) changes.provider_id = user.id;\n      const { data, error } = await db.from("bookings").update(changes).eq("id", id).select().single();
       if (error) throw error;
       return send(res, 200, { booking: data });
     }
